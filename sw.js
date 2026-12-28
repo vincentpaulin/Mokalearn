@@ -1,5 +1,5 @@
 // Réseau d'abord, copie locale si hors ligne. Changer le numéro à chaque nouvelle version.
-const C='moka-v3',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='moka-v4',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 // Ne supprime que les anciennes copies de Moka : d'autres applis partagent la même adresse
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('moka-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

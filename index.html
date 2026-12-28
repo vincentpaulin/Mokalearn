@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moka</title>
+<title>Mokalearning</title>
 <meta name="description" content="Apprendre l'anglais réel à l'oreille, du A1 au C1.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffd23f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Moka">
+<meta name="apple-mobile-web-app-title" content="Mokalearning">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1029);--sun:light-dark(#ffd23f,#3a2358);--ink:light-dark(#231136,#fdf3dc);--soft:light-dark(#fff1c2,#2a1a40);--pink:#ff5f8f;--btn:light-dark(#231136,#ffd23f);--onbtn:light-dark(#fff,#231136);--line:light-dark(#231136,#6f5792);--good:light-dark(#bdf0df,#0f5a4b);--bad:light-dark(#ffd0dc,#7a1f3f);--mute:light-dark(#5c4a70,#cbb9de)}
@@ -34,7 +34,7 @@ input{width:100%;min-height:48px;font:16px "Nunito Sans",sans-serif;padding:10px
 <style>
 .hero{background:var(--sun)}.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:end;padding-bottom:0}
 .hero .t{padding-bottom:26px}.hero svg{width:100%;display:block}.stats{display:flex;gap:18px;margin:12px 0 16px}.stats b{display:block;font:600 25px/1 Fredoka,sans-serif}
-.mk{display:grid;justify-items:center;gap:4px}.bub{position:relative;margin:0 0 6px;background:light-dark(#fff,#fdf3dc);color:#231136;border-radius:16px;padding:7px 13px;font-weight:700;font-size:16px;line-height:1.25;text-align:center}.bub::after{content:"";position:absolute;left:50%;top:99%;border:8px solid transparent;border-top-color:light-dark(#fff,#fdf3dc);border-bottom:0;border-right-width:3px}
+.hero .nm{grid-column:1/-1;margin-bottom:0;font-size:clamp(34px,10.5vw,54px)}.mk{display:grid;justify-items:center;gap:4px}.bub{position:relative;margin:0 0 6px;background:light-dark(#fff,#fdf3dc);color:#231136;border-radius:16px;padding:7px 13px;font-weight:700;font-size:16px;line-height:1.25;text-align:center}.bub::after{content:"";position:absolute;left:50%;top:99%;border:8px solid transparent;border-top-color:light-dark(#fff,#fdf3dc);border-bottom:0;border-right-width:3px}
 .fb .moka{float:right;width:84px;margin:-6px -4px 4px 10px}.play .moka{width:72px;flex:none;align-self:end}.play:has(.moka){gap:8px}.play:has(.moka) button{padding-inline:11px}.play:has(.moka) button+button{flex:none}
 .evo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 28px}.evo div{display:grid;justify-items:center;align-content:start;text-align:center;border-radius:14px;padding:8px 2px;border:3px solid transparent}.evo .on{background:var(--soft);border-color:var(--line)}.evo svg{width:100%}.evo small{font-size:12px;line-height:1.25}
 .path{display:grid;gap:0;margin:12px 0 26px}.seg{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;width:min(84%,410px);margin-top:-7px}
@@ -57,7 +57,7 @@ summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}.card .li{
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:150px;margin:14px 0 24px}.week div{text-align:center;font-size:13px;display:flex;flex-direction:column;justify-content:end;height:100%}.week i{background:var(--pink);border-radius:9px 9px 0 0;min-height:3px}
 </style>
 <header id="bar"><nav id="nav" aria-label="Sections"></nav><div id="slot" aria-hidden="true"></div></header><div id="note" role="status" hidden></div>
-<main id="app"><div class="hero"><div class="w"><div class="t"><h1>Moka</h1><p>L’anglais qui reste dans l’oreille.</p></div></div></div></main>
+<main id="app"><div class="hero"><div class="w"><h1 class="nm">Mokalearning</h1><div class="t"><p>L’anglais qui reste dans l’oreille.</p></div></div></div></main>
 <script>
 {
 // Phrase: [anglais, français, ce qu'on entend, astuce, morceau à trouver, [pièges]]
@@ -1658,9 +1658,9 @@ const bub=(t,m,l)=>`<div class="mk"><p class="bub" lang="en">${t}</p>${moka(m,l)
 const b=(a,t,c='',x='')=>`<button data-a="${a}" class="${c}" ${x}>${t}</button>`;
 
 function home(){if(cv)return catPage();
- if(!S.pick&&!xp()&&!Object.keys(S.cards).length)return `<div class="hero"><div class="w"><div class="t"><h1>Moka</h1><p>L’anglais qui reste dans l’oreille, de zéro à l’aisance.</p>${b('test','Trouver mon niveau','go')}</div>${bub('Hi, I’m Moka!','',1)}</div></div><div class="w"><h2>Ou choisis toi-même</h2><p>Tu pourras changer quand tu veux.</p><div class="col">${[['Je pars de zéro','0.5'],['Je connais quelques bases','1'],['Je me débrouille dans les situations simples','2'],['Je comprends l’essentiel, il me manque l’aisance','3'],['Je veux la nuance et le naturel','4']].map(([t,l])=>b('level:'+l,t+' <small>· '+NIV[l]+'</small>')).join('')}</div></div>`;
+ if(!S.pick&&!xp()&&!Object.keys(S.cards).length)return `<div class="hero"><div class="w"><h1 class="nm">Mokalearning</h1><div class="t"><p>L’anglais qui reste dans l’oreille, de zéro à l’aisance.</p>${b('test','Trouver mon niveau','go')}</div>${bub('Hi, I’m Moka!','',1)}</div></div><div class="w"><h2>Ou choisis toi-même</h2><p>Tu pourras changer quand tu veux.</p><div class="col">${[['Je pars de zéro','0.5'],['Je connais quelques bases','1'],['Je me débrouille dans les situations simples','2'],['Je comprends l’essentiel, il me manque l’aisance','3'],['Je veux la nuance et le naturel','4']].map(([t,l])=>b('level:'+l,t+' <small>· '+NIV[l]+'</small>')).join('')}</div></div>`;
  const d=due().length,nb=Object.keys(S.cards).filter(phr).length,nx=nextCat();
- return `<div class="hero"><div class="w"><div class="t"><h1>Moka</h1><div class="stats"><div><b>${streak()}</b><small>jour${streak()>1?'s':''} de suite</small></div><div><b>${xp()}</b><small>XP</small></div></div>${d?b('review','Réviser '+d+' phrase'+(d>1?'s':''),'go'):nx?b('cat:'+nx.id,'Suite : '+nx.n,'go'):b('free','M’entraîner','go')}</div>${d?bub('You’re back!',''):S.days[day()]?bub('Nice work today!','dort'):bub('Ready when you are!',nb?'the':'')}</div></div>
+ return `<div class="hero"><div class="w"><h1 class="nm">Mokalearning</h1><div class="t"><div class="stats"><div><b>${streak()}</b><small>jour${streak()>1?'s':''} de suite</small></div><div><b>${xp()}</b><small>XP</small></div></div>${d?b('review','Réviser '+d+' phrase'+(d>1?'s':''),'go'):nx?b('cat:'+nx.id,'Suite : '+nx.n,'go'):b('free','M’entraîner','go')}</div>${d?bub('You’re back!',''):S.days[day()]?bub('Nice work today!','dort'):bub('Ready when you are!',nb?'the':'')}</div></div>
  <div class="w">${d&&nx?`<div class="card" style="margin-bottom:24px"><h3>Ensuite, dans ton parcours</h3><p>${nx.n}</p>${b('cat:'+nx.id,'Ouvrir la catégorie')}</div>`:''}${parcours()}
  <div class="card" style="margin-bottom:14px"><h3>Encore du temps ?</h3><p>Continue autant que tu veux, même si tout est fini pour aujourd’hui.</p><div class="row">${b('fresh','6 nouvelles tournures','go')}${b('free','Entraînement libre, 12 questions')}</div>${sample?`<p style="margin:18px 0 8px"><b>Ou une mission toute neuve</b>, écrite par Claude sur le thème de ton choix :</p>${ctl?'':`<div class="row chips">${THS.map(t=>b('gen:'+t,t)).join('')}</div>`}`:''}<div role="status" style="margin-top:10px">${esc(G)}</div>${ctl&&G?b('stop','Annuler'):''}</div><div class="card"><h3>Boss de la semaine</h3><p>Dix questions mélangées, trois vies, 50 XP bonus.</p>${nb<6?'<small>Termine une première mission pour le réveiller.</small>':S.boss==week()?'<b>Vaincu cette semaine.</b><br>'+b('boss','Rejouer pour le plaisir'):b('boss','Affronter le boss','go')}</div></div>`}
 
@@ -1955,7 +1955,7 @@ function draw(){const op=tab=='videos'&&!Q?[...app.querySelectorAll('details')].
  nav.innerHTML=[['home','Parcours'],['pratique','Pratique'],['videos','Vidéos'],['phrases','Phrases'],['stats','Progrès']].map(([k,t])=>b('tab:'+k,t,'',!Q&&tab==k?'aria-current="page"':'')).join('');if(tab=='videos'&&!Q){const m=new Map(op);app.querySelectorAll('details').forEach(d=>{const k=d.closest('.card')?.dataset.v+d.firstElementChild.textContent;if(m.has(k))d.open=m.get(k)})}const n=document.getElementById('nx');if(n)n.focus({preventScroll:true})}
 function check(){const c=cur(),ty=c.t=='type'||c.t=='fill',a=ty?document.getElementById('typ').value:c.pick.map(k=>c.pool[k]).join(' ');if(ty)c.v=a;if(a.trim())answer(full(a)==full(c.t=='fill'?phr(c.id).gap:phr(c.id).en))}
 const A={
- share(){const u=location.href.split('#')[0],t=document.getElementById('trs');if(navigator.share)navigator.share({title:'Moka',text:'Une app pour apprendre l’anglais à l’oreille',url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>t.textContent='Lien copié.',()=>t.textContent=u)},
+ share(){const u=location.href.split('#')[0],t=document.getElementById('trs');if(navigator.share)navigator.share({title:'Mokalearning',text:'Une app pour apprendre l’anglais à l’oreille',url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>t.textContent='Lien copié.',()=>t.textContent=u)},
  exp(){const t=document.getElementById('trs'),c=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S)))),no=()=>{const a=document.getElementById('imp');a.value=c;a.focus();a.select();t.textContent='Copie bloquée ici : le code est sélectionné au-dessus, copie-le à la main.'};try{navigator.clipboard.writeText(c).then(()=>t.textContent='Code copié. Colle-le dans l’autre version.',no)}catch(e){no()}},
  impo(){const t=document.getElementById('trs');try{const r=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(document.getElementById('imp').value.replace(/\s/g,'')),c=>c.charCodeAt(0))));if(!r||typeof r.cards!='object'||typeof r.days!='object')throw 0;
   for(const k of ['days','units','long','vids'])for(const x in r[k]||{})r[k][x]=+r[k][x]||0;for(const x in r.cat||{})r.cat[x]={s:+r.cat[x].s||0,d:String(r.cat[x].d||'')};for(const x in r.cards)r.cards[x]={b:+r.cards[x].b||0,due:String(r.cards[x].due).slice(0,10).replace(/[^0-9-]/g,'')};for(const x in r.tests||{})for(const y in r.tests[x])r.tests[x][y]=+r.tests[x][y]||0;for(const x in r.mine||{})if(!/^[a-z0-9_]+$/i.test(x))delete r.mine[x];

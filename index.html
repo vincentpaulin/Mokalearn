@@ -1701,8 +1701,9 @@ async function say(lines){const me=++run;note('');const acc=S.voix.a&&dv(S.voix.
  catch(e){note('Le son ne marche pas ici. Affiche le texte pour continuer.');return false}}
 function hush(){run++;PL='';note('');tts?.stop?.()?.catch?.(()=>{});try{speechSynthesis.cancel()}catch(e){}}
 const speak=(text,slow,voice)=>say([{text,rate:slow?.7:0,voice:voice=='rounded'?vx2():0}]);
-ttsReady.then(t=>{const sl=document.getElementById('slot');if(!t){return}t.onLine?.(e=>e.id&&onId?.(e.id));t.onSound?.(e=>{snd=e;if(e.on)note('')});
- sl.style.display='block';const r=t.soundButton?.(sl);if(!r)sl.style.display='none';else r.then(y=>{sl.style.display=y?'block':'none'},()=>{sl.style.display='none'})});
+const wire=t=>{const sl=document.getElementById('slot');if(!t){return}t.onLine?.(e=>e.id&&onId?.(e.id));t.onSound?.(e=>{snd=e;if(e.on){note('');if(vmsg){vmsg='';if(tab=='stats'&&!Q)keep()}}});
+ sl.style.display='block';const r=t.soundButton?.(sl);if(!r)sl.style.display='none';else r.then(y=>{sl.style.display=y?'block':'none'},()=>{sl.style.display='none'});if(tab=='stats'&&!Q)keep()};
+ttsReady.then(wire);
 
 // ——— Onglet Pratique
 let pv='',C=null,L=null,HF=null;
@@ -1865,7 +1866,10 @@ function bilan(){const h=tds().length%2*6;start('bilan',['q','p','n'].flatMap(l=
 const bars=r=>['q','p','n'].map(l=>`<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span>${(r.b?{q:'Se débrouiller',p:'Grammaire de base',n:'Vocabulaire'}:{q:'Anglais du quotidien',p:'Verbes à particule',n:'Phrases plus précises'})[l]}</span><b>${r[l]} sur 6</b></div><div class="bar" style="flex:none;width:100%"><i style="width:${r[l]/6*100}%"></i></div></div>`).join('');
 const fd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
 function bilCard(){const k=tds(),n=nextB(),last=k[k.length-1];return `<h2 style="margin-top:28px">Bilan mensuel</h2>${last?`<p>Dernier bilan le ${fd(last)}.</p>${bars(S.tests[last])}${k.length>1?k.slice(-6).map(d=>`<div class="li"><div>${fd(d)}</div><b>${S.tests[d].q+S.tests[d].p+S.tests[d].n} sur 18</b></div>`).join(''):''}`:`<p>${!low()&&Object.values(S.tests).some(t=>t.v!=2)?'Le bilan a changé : place aux phrases vraiment utiles. Refais-le une fois pour fixer ton nouveau point de départ.':(low()?'Dix-huit phrases simples : se débrouiller, grammaire de base et vocabulaire.':'Dix-huit phrases utiles : quotidien, verbes à particule et phrases plus précises.')+' Le premier bilan sert de point de départ.'}</p>`}${n&&n>day()?`<p style="margin-top:12px"><small>Prochain bilan conseillé le ${fd(n)}. Le refaire plus tôt fausserait la comparaison.</small></p>`:`<p style="margin-top:12px">${b('bilan','Faire mon bilan, 5 min','go')}</p>`}`}
-function voixCard(){const g=dv('en-GB').length,u=dv('en-US').length;return `<h2 style="margin-top:28px">Voix et accent</h2>${tts?`<p>Quatre voix Claude, les plus naturelles :</p><div class="row chips">${VX.map((v,i)=>b('vc:'+v,'Voix '+(i+1),'','aria-pressed="'+(!S.voix.a&&vx()==v)+'"')).join('')}</div>`:''}${g||u?`<p style="margin-top:14px">Voix de ton appareil, pour choisir l’accent. Elles sont plus robotiques :</p><div class="row chips">${g?b('va:en-GB','Britannique','','aria-pressed="'+(S.voix.a=='en-GB')+'"'):''}${u?b('va:en-US','Américain','','aria-pressed="'+(S.voix.a=='en-US')+'"'):''}</div>`:'<p style="margin-top:14px"><small>Ton appareil ne propose pas ici de voix anglaises à accent réglable.</small></p>'}`}
+let vmsg='';
+function voixCard(){const g=dv('en-GB').length,u=dv('en-US').length,a=S.voix.a&&dv(S.voix.a).length?S.voix.a:'',inC=!!window.claude?.use,
+ now=a?'voix de ton appareil, accent '+(a=='en-GB'?'britannique':'américain'):tts?'voix Claude '+(VX.indexOf(vx())+1):'voix automatique de ton appareil';
+ return `<h2 id="voix" style="margin-top:28px">Voix et accent</h2><p>En ce moment : <b>${now}</b>.</p>${a&&(tts||!inC)?`<p>${b('v0',tts?'Revenir aux voix Claude':'Revenir à la voix automatique','go')}</p>`:''}${tts?`<p>Quatre voix Claude, les plus naturelles :</p><div class="row chips">${VX.map((v,i)=>b('vc:'+v,'Voix '+(i+1),'','aria-pressed="'+(!a&&vx()==v)+'"')).join('')}</div>`:inC?`<p>Les voix Claude ne sont pas actives en ce moment.</p><p>${b('vr','Réactiver les voix Claude','go')}</p>`:'<p><small>Les voix Claude existent seulement dans la version Claude de l’app. Ici, ce sont les voix de ton appareil.</small></p>'}<div role="status" style="margin-top:10px">${esc(vmsg)}</div>${g||u?`<p style="margin-top:14px">Voix de ton appareil, pour choisir l’accent. Elles sont plus robotiques :</p><div class="row chips">${g?b('va:en-GB','Britannique','','aria-pressed="'+(a=='en-GB')+'"'):''}${u?b('va:en-US','Américain','','aria-pressed="'+(a=='en-US')+'"'):''}</div>`:'<p style="margin-top:14px"><small>Ton appareil ne propose pas ici de voix anglaises à accent réglable.</small></p>'}`}
 
 // Exercices
 const tiles=id=>mix(phr(id).en.replace(/[.,!?]/g,'').split(' '));
@@ -1965,7 +1969,9 @@ const A={
  la(v){const [i,k]=v.split(':').map(Number),x=lg();L.a[i]=k;if(Object.keys(L.a).length==x.q.length){const n=x.q.filter((_,j)=>L.a[j]===0).length;S.days[day()]=(S.days[day()]||0)+n*8;if(!L.x)S.long[x.id]=Math.max(S.long[x.id]||0,n);save()}draw()},
  pz(){if(PL=='pause'){PL='play';S.voix.a||!tts?0:tts.resume().catch(()=>{});try{speechSynthesis.resume()}catch(e){}}else{PL='pause';S.voix.a||!tts?0:tts.pause().catch(()=>{});try{speechSynthesis.pause()}catch(e){}}draw()},st(){hush();if(HF)HF=null;draw()},
  learn,ctest,fam(k){fam=k;draw()},cat(id){Q=null;hush();cv=id;tab='home';draw();window.scrollTo(0,0)},goverbs(){Q=null;tab='home';cv='';fam='v';draw();window.scrollTo(0,0)},hf:goH,wk:wkGo,wkg(){gen('Mes fautes')},bilan,
- vc(v){S.voix={c:v};save();draw();speak("Hi! This is how I sound. Shall we get started?")},va(v){S.voix={...S.voix,a:v};save();draw();speak("Hi! This is how I sound. Shall we get started?")},
+ vc(v){S.voix={c:v};vmsg=snd.drawn&&!snd.on?'Voix Claude choisie. Le son de Claude est coupé : touche le bouton de son, en haut à droite, pour l’entendre.':'';save();draw();speak("Hi! This is how I sound. Shall we get started?")},v0(){A.vc(vx())},
+ async vr(){vmsg='Un instant…';draw();let t=null;try{t=await claude.use('tts')}catch(e){}tts=t;if(t){S.voix={c:vx()};save();vmsg='Les voix Claude sont de retour.';wire(t)}else vmsg='Pas encore : recharge l’app, et accepte la lecture à voix haute si Claude te le demande.';if(tab=='stats'&&!Q)draw()},
+ va(v){vmsg='';S.voix={...S.voix,a:v};save();draw();speak("Hi! This is how I sound. Shall we get started?")},
  free,fresh,gen,again(){Q=null;gen(S.th||'Surprise')},stop(){ctl?.abort();ctl=null;G='';if(H)H.m='';draw()},explain,
  help(id){H={id,x:'',m:'',r:null};draw();document.getElementById('htx')?.focus()},unhelp(){H=null;draw()},
  read(k){speak(k=='h'?H.r.en:V.find(v=>v.id==k).en)},
